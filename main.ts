@@ -1,11 +1,12 @@
-// News Image 3 Dec 2026 — v2-3d gate check.
+// News Image 3 Dec 2026 — v4 gate check.
 //
 // Entry: entry.png (1024x1024, one-page newspaper front page summing up
-// Thursday 3 December 2026 in 46 stories across 10 regions, 21 sources,
-// 19 fields). All 13 scene illustrations are 3D-style vector SVGs in
-// assets/ (rasterized at render time by render_v2_3d.py); no faces, no
-// photographs. Michael Caine (died 1 Dec) and Warren Buffett (died 1 Dec)
-// are excluded from the stories and named in the DATE CHECK box.
+// Thursday 3 December 2026 in 43 stories across 10 regions, 24 sources,
+// 18 fields). All 13 scene illustrations are 3D-style vector SVGs in
+// assets/ (rasterized at render time by render_v4.py); no faces, no
+// photographs. Michael Caine (died 1 Dec), Warren Buffett (died 1 Dec)
+// and Estonia's border shut (30 Nov-1 Dec) are excluded from the stories
+// and named in the DATE CHECK box.
 //
 // This script is the entrypoint: it verifies entry.png is a complete,
 // well-formed PNG of the right size before the entry is accepted, then
@@ -107,11 +108,13 @@ function main(): void {
   );
   console.log(`Copied to ${join(OUT_DIR, "entry.png")}.`);
   console.log(
-    "Entry: 46 stories, 10 regions, 21 sources, 19 fields — " +
+    "Entry: 43 stories, 10 regions, 24 sources, 18 fields — " +
       "Thu 3 Dec 2026. DATE CHECK excludes Buffett (1 Dec), Caine (1 Dec), " +
-      "Alaska (29-30 Nov), Mexico (30 Nov), China space-weapon test (1 Dec), " +
-      "Gaia DR4 (2 Dec), Kim's Beijing arrival (1 Dec), Gukesh-Sindarov " +
-      "Game 7 (2 Dec).",
+      "Estonia border shut (30 Nov-1 Dec), Alaska (29-30 Nov), Mexico " +
+      "(30 Nov), China space-weapon test (fired in October), Gaia DR4 " +
+      "(2 Dec), Kim's Beijing arrival (1 Dec), Gukesh-Sindarov Game 7 " +
+      "(2 Dec), Spain voted (29 Nov), Gaza's nine killed (26 Nov), " +
+      "Kyiv struck (2 Dec).",
   );
 }
 
