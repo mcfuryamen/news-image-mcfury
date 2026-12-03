@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="44" viewBox="0 0 180 44">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4a5e"/><stop offset="1" stop-color="#6a7a8a"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8d8e0"/><stop offset="1" stop-color="#9a9aa6"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0c85a"/><stop offset="1" stop-color="#e8a020"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="44" fill="url(#sky)"/>
+  <!-- clouds -->
+  <ellipse cx="50" cy="14" rx="28" ry="10" fill="url(#cloud)"/>
+  <ellipse cx="90" cy="10" rx="30" ry="11" fill="url(#cloud)"/>
+  <ellipse cx="130" cy="16" rx="26" ry="9" fill="url(#cloud)"/>
+  <ellipse cx="70" cy="20" rx="30" ry="6" fill="#7a7a88" opacity="0.6"/>
+  <ellipse cx="120" cy="22" rx="28" ry="5" fill="#7a7a88" opacity="0.6"/>
+  <!-- rain -->
+  <g stroke="#8ab8d8" stroke-width="2">
+    <line x1="40" y1="26" x2="36" y2="36"/>
+    <line x1="100" y1="26" x2="96" y2="36"/>
+    <line x1="130" y1="26" x2="126" y2="36"/>
+    <line x1="150" y1="28" x2="146" y2="38"/>
+  </g>
+  <!-- lightning -->
+  <polygon points="78,24 66,40 76,40 68,52 92,32 80,32 88,24" fill="url(#bolt)"/>
+  <rect y="40" width="180" height="4" fill="#2a2a2a"/>
+</svg>

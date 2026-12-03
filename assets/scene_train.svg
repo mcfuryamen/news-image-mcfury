@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="70" viewBox="0 0 306 70">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33415e"/><stop offset="1" stop-color="#7c8ba3"/>
+    </linearGradient>
+    <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9bd8a"/><stop offset="1" stop-color="#b39468"/>
+    </linearGradient>
+    <linearGradient id="train" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a8a5c"/><stop offset="1" stop-color="#1e5238"/>
+    </linearGradient>
+  </defs>
+  <rect width="306" height="70" fill="url(#sky)"/>
+  <!-- columned hall -->
+  <polygon points="153,2 288,14 18,14" fill="#8c1d18"/>
+  <rect x="18" y="14" width="270" height="8" fill="url(#hall)"/>
+  <rect x="18" y="20" width="270" height="2" fill="#8a6f45"/>
+  <g fill="#f7f2e7">
+    <rect x="48" y="22" width="12" height="24"/>
+    <rect x="100" y="22" width="12" height="24"/>
+    <rect x="152" y="22" width="12" height="24"/>
+    <rect x="204" y="22" width="12" height="24"/>
+    <rect x="256" y="22" width="12" height="24"/>
+  </g>
+  <g fill="#d8c9a8">
+    <rect x="54" y="22" width="6" height="24"/>
+    <rect x="106" y="22" width="6" height="24"/>
+    <rect x="158" y="22" width="6" height="24"/>
+    <rect x="210" y="22" width="6" height="24"/>
+    <rect x="262" y="22" width="6" height="24"/>
+  </g>
+  <rect x="18" y="46" width="270" height="4" fill="#78583c"/>
+  <!-- flags -->
+  <line x1="40" y1="50" x2="40" y2="26" stroke="#1a1a1a" stroke-width="2"/>
+  <polygon points="40,26 58,31 40,36" fill="#8c1d18"/>
+  <line x1="266" y1="50" x2="266" y2="26" stroke="#1a1a1a" stroke-width="2"/>
+  <polygon points="266,26 284,31 266,36" fill="#8c1d18"/>
+  <!-- armoured train -->
+  <ellipse cx="153" cy="69" rx="140" ry="2.5" fill="#000000" opacity="0.25"/>
+  <rect x="10" y="48" width="286" height="20" fill="url(#train)"/>
+  <rect x="10" y="48" width="286" height="5" fill="#ffffff" opacity="0.12"/>
+  <g fill="#f7f2e7">
+    <rect x="22" y="52" width="24" height="12"/>
+    <rect x="64" y="52" width="24" height="12"/>
+    <rect x="106" y="52" width="24" height="12"/>
+    <rect x="148" y="52" width="24" height="12"/>
+    <rect x="190" y="52" width="24" height="12"/>
+    <rect x="232" y="52" width="24" height="12"/>
+  </g>
+  <circle cx="40" cy="64" r="6" fill="#1a1a1a"/>
+  <circle cx="40" cy="64" r="2.5" fill="#8a8a8a"/>
+  <circle cx="266" cy="64" r="6" fill="#1a1a1a"/>
+  <circle cx="266" cy="64" r="2.5" fill="#8a8a8a"/>
+  <rect x="0" y="69" width="306" height="1" fill="#1a1a1a"/>
+</svg>

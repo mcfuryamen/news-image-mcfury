@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="70" viewBox="0 0 306 70">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#181f36"/><stop offset="1" stop-color="#4a2f4d"/>
+    </linearGradient>
+    <radialGradient id="dome" cx="0.5" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#f0d08a"/><stop offset="1" stop-color="#a8762e"/>
+    </radialGradient>
+  </defs>
+  <rect width="306" height="70" fill="url(#night)"/>
+  <!-- stars + moon -->
+  <g fill="#ffffff">
+    <circle cx="30" cy="14" r="1.5"/><circle cx="90" cy="26" r="1.5"/>
+    <circle cx="180" cy="10" r="1.5"/><circle cx="250" cy="22" r="1.5"/>
+    <circle cx="140" cy="30" r="1.5"/><circle cx="210" cy="8" r="1.5"/>
+    <circle cx="60" cy="34" r="1.5"/>
+  </g>
+  <circle cx="272" cy="14" r="8" fill="#f7f2e7" opacity="0.9"/>
+  <!-- smoke -->
+  <ellipse cx="120" cy="18" rx="20" ry="6" fill="#8a8a96" opacity="0.35"/>
+  <ellipse cx="140" cy="10" rx="14" ry="5" fill="#8a8a96" opacity="0.3"/>
+  <!-- far skyline -->
+  <g fill="#46527a">
+    <rect x="8" y="34" width="34" height="36"/>
+    <rect x="52" y="26" width="26" height="44"/>
+    <rect x="130" y="38" width="40" height="32"/>
+    <rect x="180" y="30" width="30" height="40"/>
+    <rect x="220" y="40" width="44" height="30"/>
+    <rect x="272" y="32" width="24" height="38"/>
+  </g>
+  <!-- opera dome -->
+  <rect x="108" y="48" width="64" height="22" fill="#232c48"/>
+  <path d="M 114,48 A 26,26 0 0 1 166,48 Z" fill="url(#dome)"/>
+  <rect x="112" y="60" width="56" height="4" fill="#8a6a3a"/>
+  <!-- near skyline -->
+  <g fill="#232c48">
+    <rect x="20" y="44" width="40" height="26"/>
+    <rect x="90" y="38" width="36" height="32"/>
+    <rect x="190" y="42" width="40" height="28"/>
+    <rect x="250" y="48" width="30" height="22"/>
+  </g>
+  <!-- lit windows -->
+  <g fill="#f0c85a">
+    <rect x="26" y="50" width="4" height="5"/><rect x="40" y="58" width="4" height="5"/>
+    <rect x="96" y="44" width="4" height="5"/><rect x="110" y="56" width="4" height="5"/>
+    <rect x="196" y="48" width="4" height="5"/><rect x="216" y="58" width="4" height="5"/>
+    <rect x="256" y="54" width="4" height="5"/>
+  </g>
+  <!-- drones -->
+  <g fill="#f0c85a">
+    <ellipse cx="70" cy="34" rx="5" ry="3"/>
+    <ellipse cx="210" cy="44" rx="5" ry="3"/>
+    <ellipse cx="260" cy="30" rx="5" ry="3"/>
+  </g>
+  <g stroke="#f0c85a" stroke-width="2">
+    <line x1="60" y1="34" x2="80" y2="34"/>
+    <line x1="200" y1="44" x2="220" y2="44"/>
+    <line x1="250" y1="30" x2="270" y2="30"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="44" viewBox="0 0 180 44">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8d6b4"/><stop offset="1" stop-color="#cf9f66"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b83a2a"/><stop offset="1" stop-color="#6a1a10"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="44" fill="url(#bg)"/>
+  <ellipse cx="90" cy="41" rx="72" ry="2.5" fill="#000000" opacity="0.12"/>
+  <!-- temple dome -->
+  <circle cx="90" cy="6" r="2" fill="#6a1a10"/>
+  <path d="M 50,22 A 40,40 0 0 1 130,22 Z" fill="url(#dome)"/>
+  <rect x="28" y="34" width="124" height="6" fill="#5a544c"/>
+  <rect x="28" y="22" width="124" height="3" fill="#8a8078"/>
+  <g fill="#8a8078">
+    <rect x="38" y="25" width="8" height="9"/>
+    <rect x="66" y="25" width="8" height="9"/>
+    <rect x="94" y="25" width="8" height="9"/>
+    <rect x="122" y="25" width="8" height="9"/>
+  </g>
+  <g fill="#6a6258">
+    <rect x="43" y="25" width="3" height="9"/>
+    <rect x="71" y="25" width="3" height="9"/>
+    <rect x="99" y="25" width="3" height="9"/>
+    <rect x="127" y="25" width="3" height="9"/>
+  </g>
+  <!-- ballot box -->
+  <rect x="128" y="28" width="36" height="12" fill="#f7f2e7" stroke="#1a1a1a" stroke-width="1"/>
+  <rect x="134" y="30" width="24" height="2" fill="#1a1a1a"/>
+  <rect x="140" y="22" width="12" height="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+  <polyline points="132,36 138,42 150,28" fill="none" stroke="#1f6e3a" stroke-width="3"/>
+</svg>
