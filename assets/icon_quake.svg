@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="44" viewBox="0 0 180 44">
+  <defs>
+    <linearGradient id="qsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8b898"/><stop offset="1" stop-color="#e8dcc0"/>
+    </linearGradient>
+    <linearGradient id="qground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a7a5a"/><stop offset="1" stop-color="#5a4a3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="44" fill="url(#qsky)"/>
+  <!-- buildings -->
+  <polygon points="18,30 18,10 44,10 44,30" fill="#a89878"/>
+  <polygon points="52,30 52,4 78,4 78,30" fill="#c8b898"/>
+  <polygon points="118,30 118,12 146,12 146,30" fill="#a89878"/>
+  <!-- windows -->
+  <g fill="#3a3a3a">
+    <rect x="24" y="15" width="5" height="5"/><rect x="33" y="15" width="5" height="5"/>
+    <rect x="59" y="10" width="5" height="5"/><rect x="68" y="10" width="5" height="5"/>
+    <rect x="124" y="17" width="5" height="5"/><rect x="133" y="17" width="5" height="5"/>
+  </g>
+  <!-- seismograph trace -->
+  <polyline points="0,20 28,20 36,10 44,28 52,14 60,24 68,20 108,20 116,8 124,30 132,16 140,22 148,20 180,20" fill="none" stroke="#8c1d18" stroke-width="2"/>
+  <!-- ground -->
+  <path d="M 0,30 L 180,30 L 180,44 L 0,44 Z" fill="url(#qground)"/>
+  <!-- crack in the ground -->
+  <polygon points="88,30 93,34 86,38 95,44 83,44 90,38 83,34 88,30" fill="#2a2018"/>
+  <!-- dust -->
+  <g fill="#e8dcc0" opacity="0.7">
+    <ellipse cx="30" cy="33" rx="9" ry="2"/><ellipse cx="150" cy="34" rx="10" ry="2"/>
+  </g>
+</svg>
