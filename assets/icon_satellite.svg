@@ -1,36 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="44" viewBox="0 0 180 44">
-  <defs>
-    <linearGradient id="space" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#12182c"/><stop offset="1" stop-color="#24365c"/>
-    </linearGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#5a78a8"/><stop offset="1" stop-color="#2a4a7a"/>
-    </linearGradient>
-    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e8e8e8"/><stop offset="1" stop-color="#909090"/>
-    </linearGradient>
-    <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a7ab8"/><stop offset="1" stop-color="#123a5a"/>
-    </linearGradient>
-  </defs>
-  <rect width="180" height="44" fill="url(#space)"/>
-  <g fill="#ffffff">
-    <circle cx="14" cy="10" r="1.5"/><circle cx="44" cy="18" r="1.5"/>
-    <circle cx="120" cy="8" r="1.5"/><circle cx="150" cy="12" r="1.5"/>
-    <circle cx="164" cy="26" r="1.5"/><circle cx="60" cy="6" r="1.5"/>
-  </g>
-  <!-- earth limb -->
-  <circle cx="30" cy="72" r="34" fill="url(#earth)"/>
-  <!-- satellite -->
-  <rect x="30" y="16" width="28" height="12" fill="url(#panel)"/>
-  <rect x="122" y="16" width="28" height="12" fill="url(#panel)"/>
-  <g stroke="#ffffff" stroke-opacity="0.3" stroke-width="1">
-    <line x1="39" y1="16" x2="39" y2="28"/><line x1="49" y1="16" x2="49" y2="28"/>
-    <line x1="131" y1="16" x2="131" y2="28"/><line x1="141" y1="16" x2="141" y2="28"/>
-  </g>
-  <rect x="72" y="14" width="36" height="16" fill="url(#silver)"/>
-  <rect x="72" y="14" width="36" height="4" fill="#ffffff" opacity="0.35"/>
-  <polygon points="82,30 98,30 90,40" fill="#f0c85a"/>
-  <path d="M 78,40 a 14,14 0 0 0 24,0" fill="none" stroke="#f0c85a" stroke-width="2"/>
-  <path d="M 82,42 a 9,9 0 0 0 16,0" fill="none" stroke="#f0c85a" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <rect width="1200" height="400" fill="#05070d"/>
+  <rect x="0" y="148" width="1200" height="112" fill="#16264f"/>
+  <circle cx="118" cy="176" r="4" fill="#ffffff"/>
+  <circle cx="352" cy="168" r="4" fill="#ffffff"/>
+  <circle cx="716" cy="170" r="4" fill="#ffffff"/>
+  <circle cx="872" cy="182" r="4" fill="#ffffff"/>
+  <circle cx="1052" cy="212" r="4" fill="#ffffff"/>
+  <rect x="388" y="176" width="118" height="38" fill="#1d3a6d"/>
+  <line x1="427" y1="176" x2="427" y2="214" stroke="#7d9cc9" stroke-width="2"/>
+  <line x1="467" y1="176" x2="467" y2="214" stroke="#7d9cc9" stroke-width="2"/>
+  <rect x="694" y="176" width="118" height="38" fill="#1d3a6d"/>
+  <line x1="733" y1="176" x2="733" y2="214" stroke="#7d9cc9" stroke-width="2"/>
+  <line x1="773" y1="176" x2="773" y2="214" stroke="#7d9cc9" stroke-width="2"/>
+  <rect x="542" y="166" width="116" height="46" fill="#c9ccd2"/>
+  <polygon points="584,212 616,212 600,242" fill="#f2b705"/>
+  <path d="M 566 254 Q 600 280 634 254" fill="none" stroke="#f2b705" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="118" cy="428" r="132" fill="#2f6db3"/>
 </svg>
