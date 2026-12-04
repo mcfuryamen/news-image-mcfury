@@ -1,125 +1,176 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// main.ts -- News Image v5 entrypoint (board id 98, @mcfury).
+//
+// What this file does, in plain terms:
+//   1. Reads entry.png sitting next to this script.
+//   2. Checks the file is a real, complete PNG of the exact size the
+//      competition gate demands (1024 x 1024, between 1,000 bytes and
+//      1 MiB), with every chunk's CRC-32 intact and nothing trailing
+//      after the final IEND chunk. Any failure stops with exit 1.
+//   3. Copies the verified bytes to $MAKEFUN_OUTPUT_DIR/entry.png
+//      (default /output/entry.png), creating the output folder first,
+//      then re-reads the copy to confirm it matches byte for byte.
+//
+// Written fresh for v5; no earlier entrypoint was read while writing it.
 
-const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const PNG_SIGNATURE = Buffer.from([
+  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+]);
+const MIN_BYTES = 1_000;
+const MAX_BYTES = 1_048_576;
 const WANT_WIDTH = 1024;
 const WANT_HEIGHT = 1024;
-const MAX_BYTES = 1024 * 1024;
-const MIN_BYTES = 1000;
 
-function die(message) {
-  console.error(`ERROR: ${message}`);
-  process.exit(1);
-}
+// --- CRC-32 (IEEE 802.3 polynomial, built once at startup) ---
 
-// CRC-32 table for the IEEE 802.3 polynomial 0xEDB88320.
-const crcTable = new Uint32Array(256);
-for (let n = 0; n < 256; n++) {
-  let c = n;
-  for (let k = 0; k < 8; k++) {
-    c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+const CRC_TABLE: Uint32Array = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) {
+      c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    }
+    table[n] = c >>> 0;
   }
-  crcTable[n] = c >>> 0;
-}
+  return table;
+})();
 
-function crc32(bytes) {
+function crc32(buf: Buffer): number {
   let crc = 0xffffffff;
-  for (let i = 0; i < bytes.length; i++) {
-    crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+  for (let i = 0; i < buf.length; i += 1) {
+    crc = CRC_TABLE[(crc ^ buf[i]) & 0xff] ^ (crc >>> 8);
   }
   return (crc ^ 0xffffffff) >>> 0;
 }
 
-function allLetters(buf) {
-  for (const byte of buf) {
-    const upper = byte >= 0x41 && byte <= 0x5a;
-    const lower = byte >= 0x61 && byte <= 0x7a;
-    if (!upper && !lower) return false;
-  }
-  return true;
+// --- PNG structure check ---
+
+interface PngInfo {
+  width: number;
+  height: number;
+  chunks: number;
 }
 
-function main() {
-  const here = dirname(fileURLToPath(import.meta.url));
-  const source = join(here, 'entry.png');
+function fail(message: string): never {
+  throw new Error(`entry.png failed validation: ${message}`);
+}
 
-  if (!existsSync(source)) {
-    die(`entry.png not found beside the script (${source})`);
+function checkPng(bytes: Buffer): PngInfo {
+  if (bytes.length < MIN_BYTES) {
+    fail(`only ${bytes.length} bytes, below the ${MIN_BYTES} byte floor`);
   }
-
-  const size = statSync(source).size;
-  if (size > MAX_BYTES) die(`entry.png is ${size} bytes, over the 1 MiB limit`);
-  if (size < MIN_BYTES) die(`entry.png is only ${size} bytes, under the 1000 byte minimum`);
-
-  const data = readFileSync(source);
-
-  if (!data.subarray(0, 8).equals(PNG_MAGIC)) {
-    die('entry.png does not start with the PNG signature');
+  if (bytes.length > MAX_BYTES) {
+    fail(`${bytes.length} bytes, over the ${MAX_BYTES} byte cap`);
+  }
+  if (!bytes.subarray(0, 8).equals(PNG_SIGNATURE)) {
+    fail("missing the 8-byte PNG signature");
   }
 
   let offset = 8;
-  let isFirst = true;
-  let sawIend = false;
+  let chunks = 0;
+  let sawIhdr = false;
+  let sawIdat = false;
+  let width = 0;
+  let height = 0;
 
-  while (offset < data.length) {
-    if (offset + 8 > data.length) {
-      die(`chunk header cut off at byte ${offset}`);
+  for (;;) {
+    if (offset + 8 > bytes.length) {
+      fail("chunk header runs past the end of the file");
     }
-    const payloadLen = data.readUInt32BE(offset);
-    const typeBytes = data.subarray(offset + 4, offset + 8);
-    const typeName = typeBytes.toString('ascii');
-
-    if (!allLetters(typeBytes)) {
-      die(`chunk at byte ${offset} has a non-ASCII type`);
+    const dataLen = bytes.readUInt32BE(offset);
+    const type = bytes.toString("ascii", offset + 4, offset + 8);
+    const dataStart = offset + 8;
+    const dataEnd = dataStart + dataLen;
+    const crcEnd = dataEnd + 4;
+    if (crcEnd > bytes.length) {
+      fail(`chunk ${type} at offset ${offset} is cut off`);
     }
-    if (offset + 12 + payloadLen > data.length) {
-      die(`chunk ${typeName} at byte ${offset} extends past the end of the file`);
-    }
-
-    const payload = data.subarray(offset + 8, offset + 8 + payloadLen);
-    const storedCrc = data.readUInt32BE(offset + 8 + payloadLen);
-    const actualCrc = crc32(Buffer.concat([typeBytes, payload]));
+    const storedCrc = bytes.readUInt32BE(dataEnd);
+    const actualCrc = crc32(
+      Buffer.concat([bytes.subarray(offset + 4, offset + 8),
+                     bytes.subarray(dataStart, dataEnd)]),
+    );
     if (storedCrc !== actualCrc) {
-      die(`CRC mismatch in chunk ${typeName} at byte ${offset}`);
+      fail(
+        `chunk ${type} at offset ${offset} has a bad CRC-32 ` +
+          `(stored ${storedCrc}, computed ${actualCrc})`,
+      );
     }
+    chunks += 1;
 
-    if (isFirst) {
-      if (typeName !== 'IHDR') die(`first chunk must be IHDR, found ${typeName}`);
-      if (payloadLen !== 13) die(`IHDR payload must be 13 bytes, found ${payloadLen}`);
-      const width = payload.readUInt32BE(0);
-      const height = payload.readUInt32BE(4);
-      if (width !== WANT_WIDTH || height !== WANT_HEIGHT) {
-        die(`expected a ${WANT_WIDTH}x${WANT_HEIGHT} image, found ${width}x${height}`);
+    if (chunks === 1) {
+      if (type !== "IHDR") {
+        fail(`first chunk is ${type}, not IHDR`);
       }
-      isFirst = false;
+      if (dataLen !== 13) {
+        fail(`IHDR is ${dataLen} bytes, expected 13`);
+      }
+      width = bytes.readUInt32BE(dataStart);
+      height = bytes.readUInt32BE(dataStart + 4);
+      sawIhdr = true;
     }
+    if (type === "IDAT") sawIdat = true;
 
-    offset += 12 + payloadLen;
-
-    if (typeName === 'IEND') {
-      sawIend = true;
+    offset = crcEnd;
+    if (type === "IEND") {
+      if (dataLen !== 0) {
+        fail("IEND chunk carries data, expected an empty chunk");
+      }
+      if (offset !== bytes.length) {
+        fail(
+          `${bytes.length - offset} stray byte(s) after the IEND chunk`,
+        );
+      }
       break;
     }
   }
 
-  if (!sawIend) die('no IEND chunk before the end of the file');
-  if (offset !== data.length) {
-    die(`trailing bytes after the IEND chunk (${data.length - offset} extra bytes)`);
+  if (!sawIhdr) fail("no IHDR chunk found");
+  if (!sawIdat) fail("no IDAT chunk found");
+  if (width !== WANT_WIDTH || height !== WANT_HEIGHT) {
+    fail(`dimensions are ${width}x${height}, expected 1024x1024`);
   }
-
-  console.log(`entry.png validated OK (${size} bytes, ${WANT_WIDTH}x${WANT_HEIGHT})`);
-
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
-  mkdirSync(outDir, { recursive: true });
-  const outPath = join(outDir, 'entry.png');
-  copyFileSync(source, outPath);
-
-  const writtenSize = statSync(outPath).size;
-  if (writtenSize !== size) {
-    die(`copied file is ${writtenSize} bytes, expected ${size}`);
-  }
-  console.log(`OK: wrote entry.png (${size} bytes) to ${outPath}`);
+  return { width, height, chunks };
 }
 
-main();
+
+// --- Run: validate, then write the copy ---
+
+async function run(): Promise<void> {
+  const here = new URL(".", import.meta.url);
+  const sourcePath = fileURLToPath(new URL("entry.png", here));
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  const destPath = join(outDir, "entry.png");
+
+  const bytes = await readFile(sourcePath);
+  const info = checkPng(bytes);
+  console.log(
+    `entry.png OK: ${info.width}x${info.height}, ` +
+      `${bytes.length} bytes, ${info.chunks} chunks, all CRC-32 valid`,
+  );
+
+  await mkdir(outDir, { recursive: true });
+  await writeFile(destPath, bytes);
+
+  // Prove the copy landed intact: same size, same bytes.
+  const written = await readFile(destPath);
+  if (!written.equals(bytes)) {
+    fail("the copy in the output folder differs from entry.png");
+  }
+  const st = await stat(destPath);
+  if (st.size !== bytes.length) {
+    fail(
+      `the copy is ${st.size} bytes, expected ${bytes.length}`,
+    );
+  }
+  console.log(`wrote ${destPath} (${st.size} bytes, byte-identical)`);
+}
+
+run().catch((err: unknown) => {
+  const message = err instanceof Error ? err.message : String(err);
+  console.error(message);
+  process.exit(1);
+});
